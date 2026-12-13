@@ -50,7 +50,8 @@ h1 { font-size: 42px; font-weight: 600; line-height: 1.05; letter-spacing: -.8px
 
 /* ---------- Start ---------- */
 .start { justify-content: center; text-align: center; padding: 0 24px; }
-.start .kopf { margin-top: auto; }
+.start .kopf { margin: auto 0; }
+.startbild img { display: block; width: 210px; height: 210px; margin: 0 auto 18px; object-fit: contain; }
 .start h1 { font-size: 40px; }
 .start form { margin: 34px auto 0; width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 12px; }
 .start input { height: 54px; border-radius: 14px; background: var(--feld); padding: 0 18px; font-size: 19px; text-align: center; letter-spacing: 0; }
@@ -160,14 +161,17 @@ canvas.konfetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 .zweifel .knoepfe button { flex: 1; height: 44px; border-top: 0; font-weight: 400; transition: transform .35s var(--spring), font-size .35s, opacity .3s; }
 .zweifel .knoepfe .nein { border-right: .5px solid rgba(255,255,255,.18); }
 .zweifel .ja { font-weight: 600; }
-.zweifel [data-art="klein"] .ja { transform: scale(.78); }
+/* Optisch wird das Ja kleiner, die Tippfläche bleibt aber immer die ganze Knopfhälfte. */
+.zweifel .ja span { display: inline-block; transition: transform .35s var(--spring), font-size .35s; }
+.zweifel [data-art="klein"] .ja span { transform: scale(.78); }
 .zweifel [data-art="klein"] .nein, .zweifel [data-art="getauscht"] .nein, .zweifel [data-art="flieht"] .nein, .zweifel [data-art="winzig"] .nein, .zweifel [data-art="weg"] .nein { font-weight: 600; }
 .zweifel [data-art="getauscht"] .knoepfe { flex-direction: row-reverse; }
 .zweifel [data-art="getauscht"] .nein { border-right: 0; border-left: .5px solid rgba(255,255,255,.18); }
-.zweifel [data-art="getauscht"] .ja { transform: scale(.62); }
+.zweifel [data-art="getauscht"] .ja span { transform: scale(.62); }
 .zweifel [data-art="flieht"] .ja { position: absolute; right: 0; bottom: 0; width: 50%; transition: left .25s var(--ease-out), top .25s var(--ease-out); }
-.zweifel [data-art="flieht"] .ja[style*="left"] { right: auto; bottom: auto; width: auto; padding: 0 16px; }
-.zweifel [data-art="winzig"] .ja { flex: 0 0 34px; font-size: 9px; color: var(--fine); animation: zittern .25s linear infinite; }
+.zweifel [data-art="flieht"] .ja[style*="left"] { right: auto; bottom: auto; width: auto; min-width: 72px; padding: 0 20px; }
+.zweifel [data-art="winzig"] .ja { color: var(--fine); }
+.zweifel [data-art="winzig"] .ja span { font-size: 9px; animation: zittern .25s linear infinite; }
 .zweifel [data-art="weg"] .ja { display: none; }
 .zweifel .ja.faellt { animation: fallen .65s cubic-bezier(.55,0,1,.45) forwards; }
 @keyframes zittern { 25% { transform: translate(1px,-1px) rotate(-4deg); } 75% { transform: translate(-1px,1px) rotate(4deg); } }

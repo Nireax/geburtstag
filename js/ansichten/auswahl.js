@@ -59,7 +59,7 @@ export function zeige(wurzel, kontext) {
     const el = document.createElement('div');
     el.className = 'alarm zweifel';
     el.setAttribute('role', 'alertdialog');
-    el.innerHTML = `<div class="blatt"><div class="text"><h2></h2><p></p></div><div class="knoepfe"><button class="nein">Nein</button><button class="ja"></button></div></div>`;
+    el.innerHTML = `<div class="blatt"><div class="text"><h2></h2><p></p></div><div class="knoepfe"><button class="nein">Nein</button><button class="ja"><span></span></button></div></div>`;
     document.body.appendChild(el);
     const blatt = el.querySelector('.blatt'), h2 = el.querySelector('h2'), p = el.querySelector('p');
     const nein = el.querySelector('.nein'), ja = el.querySelector('.ja');
@@ -70,7 +70,7 @@ export function zeige(wurzel, kontext) {
       h2.textContent = frage(stufe, person.anzeige);
       p.textContent = z.text;
       ja.style.left = ja.style.top = '';
-      if (z.ja) ja.textContent = z.ja;
+      if (z.ja) ja.firstElementChild.textContent = z.ja;
       neuStarten(blatt); blatt.classList.add('huepfen');
     }
     function springen() {
@@ -79,7 +79,7 @@ export function zeige(wurzel, kontext) {
       ja.style.top = Math.round(Math.random() * (b.height - k.height)) + 'px';
     }
     ja.addEventListener('pointerdown', e => {
-      if (ZWEIFEL[stufe].art !== 'flieht' || fluchten >= 3) return;
+      if (ZWEIFEL[stufe].art !== 'flieht' || fluchten >= 3) { gesprungen = false; return; }
       e.preventDefault(); fluchten++; gesprungen = true; springen();
     });
     ja.addEventListener('click', e => {

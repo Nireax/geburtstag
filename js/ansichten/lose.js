@@ -27,7 +27,7 @@ export async function zeige(wurzel, kontext) {
         <canvas aria-label="Los ${i + 1} freirubbeln" role="button" tabindex="0"></canvas>
       </div>`).join('')}
     </div>
-    <div class="schluss"><p class="titel">${esc(schluss)}</p><button class="pill" id="weiter">Zu den Tickets</button></div>`;
+    <div class="schluss">${schluss ? `<p class="titel">${esc(schluss)}</p>` : ''}<button class="pill" id="weiter">Zu den Tickets</button></div>`;
 
   const losAlle = [...wurzel.querySelectorAll('.los')];
   if (gag) return ersteRunde(wurzel, kontext, losAlle);

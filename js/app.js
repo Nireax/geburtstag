@@ -1,8 +1,13 @@
 import { entschluesseln } from './krypto.js';
-import { ladeStand, speichereStand, nachEntsperren } from './stand.js';
+import { ladeStand, speichereStand, nachEntsperren, STARTSTAND } from './stand.js';
 import { ladeTeil } from './stufen.js';
 
 const wurzel = document.getElementById('app');
+// Zum Testen: ?neu in der Adresse setzt den gespeicherten Fortschritt zurück.
+if (new URLSearchParams(location.search).has('neu')) {
+  speichereStand(STARTSTAND);
+  history.replaceState(null, '', location.pathname);
+}
 let stand = ladeStand();
 let inhalt = null;
 let startcode = null; // nur im Arbeitsspeicher, nie gespeichert

@@ -55,7 +55,7 @@ export function zeige(wurzel, kontext) {
   function zweifeln(person, karte) {
     if (dialogOffen) return;
     dialogOffen = true;
-    let stufe = 0, fluchten = 0, gesprungen = false;
+    let stufe = 0, fluchten = 0, gesprungen = false, sprungZeit = 0;
     const el = document.createElement('div');
     el.className = 'alarm zweifel';
     el.setAttribute('role', 'alertdialog');
@@ -80,7 +80,7 @@ export function zeige(wurzel, kontext) {
     }
     ja.addEventListener('pointerdown', e => {
       if (ZWEIFEL[stufe].art !== 'flieht' || fluchten >= 3) { gesprungen = false; return; }
-      e.preventDefault(); fluchten++; gesprungen = true; springen();
+      e.preventDefault(); fluchten++; gesprungen = true; sprungZeit = Date.now(); springen();
     });
     ja.addEventListener('click', e => {
       const art = ZWEIFEL[stufe].art;
@@ -92,6 +92,8 @@ export function zeige(wurzel, kontext) {
       } else { stufe++; zeige(); }
     });
     nein.addEventListener('click', () => {
+      // Auf dem iPhone kommt der Klick nach dem Sprung an der alten Stelle an: nicht als Nein werten.
+      if (Date.now() - sprungZeit < 600) return;
       el.classList.add('weg'); setTimeout(() => el.remove(), 200);
       dialogOffen = false;
       if (!aus.includes(person.id)) aus = [...aus, person.id];

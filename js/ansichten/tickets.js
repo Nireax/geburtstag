@@ -2,6 +2,7 @@
 import { konfetti } from '../effekte.js';
 import { ladeHerunter } from '../tickets.js';
 import { zeigeFehler } from './stufenintro.js';
+import { STARTSTAND } from '../stand.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -45,7 +46,8 @@ export async function zeige(wurzel, kontext) {
     <div class="stapel in d2" tabindex="0" aria-label="Tickets, zum Blättern wischen">${alle.map((p, i) => ticket(p, i, alle.length, { wann, wo, extras: i === 0 ? extras : [] })).join('')}</div>
     <div class="punkte" aria-hidden="true">${alle.map((_, i) => `<i class="${i ? '' : 'an'}"></i>`).join('')}</div>
     <div class="knoepfe in d3">${dateien.map((d, i) => `<button class="pill" data-i="${i}">${dateien.length > 1 ? `Ticket ${i + 1} herunterladen` : 'Tickets herunterladen'}</button>`).join('')}</div>
-    <p class="hinweis-klein in d3">Am Eingang einfach den QR-Code aus dem PDF zeigen.</p>`;
+    <p class="hinweis-klein in d3">Am Eingang einfach den QR-Code aus dem PDF zeigen.</p>
+    <button class="link nochmal in d3" id="nochmal">Nochmal spielen</button>`;
 
   const stapel = wurzel.querySelector('.stapel');
   const punkte = [...wurzel.querySelectorAll('.punkte i')];
@@ -55,5 +57,9 @@ export async function zeige(wurzel, kontext) {
     punkte.forEach((p, i) => p.classList.toggle('an', i === nr));
   }, { passive: true });
   wurzel.querySelectorAll('.knoepfe .pill').forEach(b => b.addEventListener('click', () => ladeHerunter(dateien[Number(b.dataset.i)])));
+  wurzel.querySelector('#nochmal').addEventListener('click', () => {
+    kontext.merke({ ...STARTSTAND });
+    location.reload(); // zurück zur Code-Eingabe
+  });
   setTimeout(konfetti, 400);
 }

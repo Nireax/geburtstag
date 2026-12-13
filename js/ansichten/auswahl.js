@@ -73,10 +73,21 @@ export function zeige(wurzel, kontext) {
       if (z.ja) ja.firstElementChild.textContent = z.ja;
       neuStarten(blatt); blatt.classList.add('huepfen');
     }
+    // Das Ja springt irgendwohin aufs Blatt, nur nie auf den Nein-Knopf.
     function springen() {
-      const b = blatt.getBoundingClientRect(), k = ja.getBoundingClientRect();
-      ja.style.left = Math.round(Math.random() * (b.width - k.width)) + 'px';
-      ja.style.top = Math.round(Math.random() * (b.height - k.height)) + 'px';
+      if (!ja.style.left) { ja.style.left = '0px'; ja.style.top = '0px'; } // erst die Sprunggröße annehmen, dann messen
+      const b = blatt.getBoundingClientRect(), k = ja.getBoundingClientRect(), n = nein.getBoundingClientRect();
+      const abstand = 10;
+      let x = 0, y = 0;
+      for (let versuch = 0; versuch < 40; versuch++) {
+        x = Math.round(Math.random() * (b.width - k.width));
+        y = Math.round(Math.random() * (b.height - k.height));
+        const l = b.left + x, o = b.top + y;
+        const ueberNein = l < n.right + abstand && l + k.width > n.left - abstand && o < n.bottom + abstand && o + k.height > n.top - abstand;
+        if (!ueberNein) break;
+      }
+      ja.style.left = x + 'px';
+      ja.style.top = y + 'px';
     }
     ja.addEventListener('pointerdown', e => {
       if (ZWEIFEL[stufe].art !== 'flieht' || fluchten >= 3) { gesprungen = false; return; }

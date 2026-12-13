@@ -2,6 +2,9 @@ import { entschluesseln } from './krypto.js';
 import { ladeStand, speichereStand, nachEntsperren, STARTSTAND } from './stand.js';
 import { ladeTeil } from './stufen.js';
 
+// Die Versionsnummer aus index.html (app.js?v=…) auch an die Ansichten hängen,
+// damit das Handy nach einer Änderung keine alten Ansichten aus dem Zwischenspeicher nimmt.
+const VERSION = new URL(import.meta.url).search;
 const wurzel = document.getElementById('app');
 // Zum Testen: ?neu in der Adresse setzt den gespeicherten Fortschritt zurück.
 if (new URLSearchParams(location.search).has('neu')) {
@@ -39,7 +42,7 @@ const kontext = {
 
 async function zeigeAnsicht() {
   const name = inhalt ? (stand.schritt === 'start' ? 'intro' : stand.schritt) : 'start';
-  const modul = await import(`./ansichten/${name}.js`);
+  const modul = await import(`./ansichten/${name}.js${VERSION}`);
   const ansicht = document.createElement('section');
   ansicht.className = 'ansicht';
   ansicht.dataset.ansicht = name;

@@ -9,7 +9,12 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Alles Gute zum Geburtstag</title>
 <link rel="stylesheet" href="style.css">
-<script type="module" src="js/app.js"></script>
+<script>
+// Zum Testen: ?neu löscht den gespeicherten Fortschritt, bevor die Seite startet
+// (läuft auch, wenn der Browser noch alte Skripte im Zwischenspeicher hat).
+if (/[?&]neu\b/.test(location.search)) { try { localStorage.removeItem('raetseljagd-stand-v1'); } catch (e) {} }
+</script>
+<script type="module" src="js/app.js?v=4"></script>
 </head>
 <body>
 <main id="app" aria-live="polite"></main>
